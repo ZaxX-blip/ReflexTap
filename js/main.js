@@ -151,9 +151,10 @@ class ReflexTapApp {
         this.gameLoop.targetMovement = this.targetMovement;
 
         // Lancer le jeu
-        const maxAttempts = this.currentMode === 'test' ? 10 : 10; // On peut personnaliser ici
+        const maxAttempts = 10;
+        const gameMode = this.currentMode === 'test' ? 'target' : 'follow';
         this.showGameScreen();
-        this.gameLoop.start(level, maxAttempts);
+        this.gameLoop.start(level, maxAttempts, gameMode);
     }
 
     populateResults(stats) {

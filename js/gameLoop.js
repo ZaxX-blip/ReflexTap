@@ -13,6 +13,7 @@ class GameLoop {
         this.maxAttempts = 10;
         this.lastClickTime = 0;
         this.level = 1;
+        this.gameMode = 'follow'; // 'follow' ou 'target'
 
         this.hitCallback = null;
         this.missCallback = null;
@@ -21,9 +22,10 @@ class GameLoop {
         this.inputHandler.setClickCallback((clickX, clickY) => this.handleClick(clickX, clickY));
     }
 
-    start(level, maxAttempts = 10) {
+    start(level, maxAttempts = 10, gameMode = 'follow') {
         this.level = level;
         this.maxAttempts = maxAttempts;
+        this.gameMode = gameMode;
         this.attemptCount = 0;
         this.frameCount = 0;
         this.lastClickTime = 0;
@@ -98,6 +100,14 @@ class GameLoop {
         // Incrémenter le compte
         this.attemptCount++;
 
+        // Logique spécifique au mode
+        if (this.gameMode === 'target') {
+            // Mode "Set a new target": repositionner la cible aléatoirement si hit
+            if (isHit) {
+                this.repositionTargetRandomly();
+            }
+        }
+
         // Callbacks
         if (isHit && this.hitCallback) {
             this.hitCallback();
@@ -109,6 +119,50 @@ class GameLoop {
         if (this.attemptCount >= this.maxAttempts) {
             setTimeout(() => this.stop(), 500);
         }
+    }
+
+    repositionTargetRandomly() {
+        const canvasSize = this.renderer.getCanvasSize();
+        const radius = 20; // Même valeur que dans TargetMovement
+        const margin = 80; // Marche pour l'UI
+        
+        // Positionner aléatoirement avec des marges
+        const minX = radius + 50;
+        const maxX = canvasSize.width - radius - 50;
+        const minY = radius + margin;
+        const maxY = canvasSize.height - radius - 50;
+        
+        this.targetMovement.x = Math.random() * (maxX - minX) + minX;
+        this.targetMovement.y = Math.random() * (maxY - minY) + minY;
+        
+        // Réinitialiser les vitesses selon le niveau (comme dans reset)
+        const sensitivityMultiplier = this.targetMovement.sensitivityMultiplier;
+        let speedX = 0;
+        let speedY = 0;
+        
+        switch (this.level) {
+            case 1: // Facile: horizontal lent
+                speedX = 2 * sensitivityMultiplier;
+                speedY = 0;
+                break;
+            case 2: // Moyen: X/Y zigzag
+                speedX = 3 * sensitivityMultiplier;
+                speedY = 2 * sensitivityMultiplier;
+                break;
+            case 3: // Difficile: X/Y zigzag rapide
+                speedX = 5 * sensitivityMultiplier;
+                speedY = 3.5 * sensitivityMultiplier;
+                break;
+        }
+        
+        // Alterner la direction : une cible sur 2 va à gauche
+        if (this.attemptCount % 2 === 1) {
+            speedX *= -1;
+            speedY *= -1;
+        }
+        
+        this.targetMovement.speedX = speedX;
+        this.targetMovement.speedY = speedY;
     }
 
     setHitCallback(callback) {
