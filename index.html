@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReflexTap - Mode Esport</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Écran d'accueil -->
+    <div id="homeScreen" class="screen">
+        <div class="home-container">
+            <h1>REFLEXTAP</h1>
+            <p class="subtitle">Mode Esport - Testez vos réflexes</p>
+            
+            <div class="mode-selector">
+                <h2>Sélectionnez un mode</h2>
+                <button id="testModeBtn" class="mode-btn">
+                    <span class="mode-title">Mode Test</span>
+                    <span class="mode-desc">10 essais par niveau</span>
+                </button>
+                <button id="trainModeBtn" class="mode-btn">
+                    <span class="mode-title">Mode Entraînement</span>
+                    <span class="mode-desc">Niveau personnalisé</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Écran de sélection du niveau -->
+    <div id="levelScreen" class="screen hidden">
+        <div class="level-container">
+            <h2>Sélectionnez le niveau</h2>
+            <div class="level-buttons">
+                <button id="level1Btn" class="level-btn level-easy">
+                    <span class="level-num">1</span>
+                    <span class="level-name">Facile</span>
+                    <span class="level-info">Mouvement horizontal lent</span>
+                </button>
+                <button id="level2Btn" class="level-btn level-medium">
+                    <span class="level-num">2</span>
+                    <span class="level-name">Moyen</span>
+                    <span class="level-info">Mouvement X/Y en zigzag</span>
+                </button>
+                <button id="level3Btn" class="level-btn level-hard">
+                    <span class="level-num">3</span>
+                    <span class="level-name">Difficile</span>
+                    <span class="level-info">Zigzag rapide</span>
+                </button>
+            </div>
+
+            <div class="sensitivity-control">
+                <label for="sensitivitySlider">Sensibilité: <span id="sensitivityValue">1.0</span>x</label>
+                <input type="range" id="sensitivitySlider" min="0.5" max="2.0" step="0.1" value="1.0">
+                <span class="sensitivity-info">(ralenti ← → rapide)</span>
+            </div>
+
+            <button id="backBtn" class="back-btn">← Retour</button>
+        </div>
+    </div>
+
+    <!-- Écran de jeu -->
+    <div id="gameScreen" class="screen hidden">
+        <div class="game-info">
+            <div class="info-left">
+                <span id="levelDisplay">Niveau 1</span>
+            </div>
+            <div class="info-center">
+                <span id="hitCountDisplay">0 / 10</span>
+            </div>
+            <div class="info-right">
+                <span id="timerDisplay">0ms</span>
+            </div>
+        </div>
+        <canvas id="gameCanvas"></canvas>
+        <div id="hitFeedback" class="hit-feedback hidden">HIT!</div>
+        <div id="missFeedback" class="miss-feedback hidden">MISS</div>
+    </div>
+
+    <!-- Écran de résultats -->
+    <div id="resultsScreen" class="screen hidden">
+        <div class="results-container">
+            <h2>Résultats</h2>
+            <div class="score-display">
+                <div class="score-main">
+                    <span class="score-label">Score Final</span>
+                    <span id="finalScore" class="score-value">0</span>
+                </div>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-label">Réussite</span>
+                    <span id="successRate" class="stat-value">0%</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Temps Réaction Moyen</span>
+                    <span id="avgReaction" class="stat-value">0ms</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Précision Moyenne</span>
+                    <span id="avgPrecision" class="stat-value">0%</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Meilleur Score</span>
+                    <span id="bestScore" class="stat-value">0</span>
+                </div>
+            </div>
+
+            <div class="results-actions">
+                <button id="restartBtn" class="action-btn btn-primary">Rejouer le même niveau</button>
+                <button id="homeBtn" class="action-btn btn-secondary">Retour à l'accueil</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/targetMovement.js"></script>
+    <script src="js/scoring.js"></script>
+    <script src="js/inputHandler.js"></script>
+    <script src="js/uiRenderer.js"></script>
+    <script src="js/gameLoop.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
