@@ -3,123 +3,133 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ReflexTap - Mode Esport</title>
+    <title>ReflexTap Pro - FPS Aim Trainer</title>
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
     <!-- Écran d'accueil -->
     <div id="homeScreen" class="screen">
-        <div class="home-container">
-            <h1>REFLEXTAP</h1>
-            <p class="subtitle">Mode Esport - Testez vos réflexes</p>
-            
-            <div class="mode-selector">
-                <h2>Sélectionnez un mode</h2>
-                <button id="testModeBtn" class="mode-btn">
-                    <span class="mode-title">Set a new target</span>
-                    <span class="mode-desc">10 clics - Une nouvelle cible à chaque coup</span>
-                </button>
-                <button id="trainModeBtn" class="mode-btn">
-                    <span class="mode-title">Follow the target</span>
-                    <span class="mode-desc">Suit la cible qui se déplace</span>
-                </button>
-            </div>
+        <div class="title-container">
+            <h1>ReflexTap Pro</h1>
+            <p class="subtitle">FPS Aim Trainer Réaliste 3D</p>
+        </div>
+        <div class="menu-buttons">
+            <button id="playBtn" class="btn btn-primary">Jouer</button>
+            <button id="settingsBtn" class="btn btn-secondary">Paramètres</button>
+            <button id="statsBtn" class="btn btn-secondary">Statistiques</button>
         </div>
     </div>
 
-    <!-- Écran de sélection du niveau -->
-    <div id="levelScreen" class="screen hidden">
-        <div class="level-container">
-            <h2>Sélectionnez le niveau</h2>
-            <div class="level-buttons">
-                <button id="level1Btn" class="level-btn level-easy">
-                    <span class="level-num">1</span>
-                    <span class="level-name">Facile</span>
-                    <span class="level-info">Mouvement horizontal lent</span>
-                </button>
-                <button id="level2Btn" class="level-btn level-medium">
-                    <span class="level-num">2</span>
-                    <span class="level-name">Moyen</span>
-                    <span class="level-info">Mouvement X/Y en zigzag</span>
-                </button>
-                <button id="level3Btn" class="level-btn level-hard">
-                    <span class="level-num">3</span>
-                    <span class="level-name">Difficile</span>
-                    <span class="level-info">Zigzag rapide</span>
-                </button>
-            </div>
-
-            <div class="sensitivity-control">
-                <label for="sensitivitySlider">Sensibilité: <span id="sensitivityValue">1.0</span>x</label>
-                <input type="range" id="sensitivitySlider" min="0.5" max="2.0" step="0.1" value="1.0">
-                <span class="sensitivity-info">(ralenti ← → rapide)</span>
-            </div>
-
-            <button id="backBtn" class="back-btn">← Retour</button>
+    <!-- Écran de sélection difficulté -->
+    <div id="difficultyScreen" class="screen hidden">
+        <h2>Sélectionner la difficulté</h2>
+        <div class="difficulty-buttons">
+            <button id="easyBtn" class="difficulty-btn easy">
+                <span class="difficulty-name">Facile</span>
+                <span class="difficulty-desc">Mouvement lent</span>
+            </button>
+            <button id="mediumBtn" class="difficulty-btn medium">
+                <span class="difficulty-name">Moyen</span>
+                <span class="difficulty-desc">Mouvements variés</span>
+            </button>
+            <button id="hardBtn" class="difficulty-btn hard">
+                <span class="difficulty-name">Difficile</span>
+                <span class="difficulty-desc">Mouvement rapide</span>
+            </button>
         </div>
+        <button id="backFromDifficultyBtn" class="btn btn-secondary">Retour</button>
     </div>
 
-    <!-- Écran de jeu -->
+    <!-- Écran de jeu 3D -->
     <div id="gameScreen" class="screen hidden">
-        <div class="game-info">
-            <div class="info-left">
-                <span id="levelDisplay">Niveau 1</span>
+        <div id="canvas-container"></div>
+        
+        <!-- HUD Overlay -->
+        <div id="hud" class="hud">
+            <!-- Crosshair -->
+            <div class="crosshair">
+                <div class="crosshair-h"></div>
+                <div class="crosshair-v"></div>
+                <div class="crosshair-dot"></div>
             </div>
-            <div class="info-center">
-                <span id="hitCountDisplay">0 / 10</span>
+
+            <!-- Stats en haut à gauche -->
+            <div class="stats-panel">
+                <div class="stat-item">
+                    <label>Hits:</label>
+                    <span id="hitCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <label>Misses:</label>
+                    <span id="missCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <label>Accuracy:</label>
+                    <span id="accuracy">0%</span>
+                </div>
             </div>
-            <div class="info-right">
-                <span id="timerDisplay">0ms</span>
+
+            <!-- Difficulté en haut à droite -->
+            <div class="difficulty-display">
+                <span id="difficultyLabel">Facile</span>
+            </div>
+
+            <!-- Temps passé en bas à gauche -->
+            <div class="timer-panel">
+                <span id="timeDisplay">00:00</span>
+            </div>
+
+            <!-- Boutons de contrôle -->
+            <div class="control-buttons">
+                <button id="pauseBtn" class="btn-control">Pause (P)</button>
+                <button id="exitBtn" class="btn-control">Quitter (ESC)</button>
             </div>
         </div>
-        <canvas id="gameCanvas"></canvas>
-        <div id="hitFeedback" class="hit-feedback hidden">HIT!</div>
-        <div id="missFeedback" class="miss-feedback hidden">MISS</div>
+
+        <!-- Menu pause -->
+        <div id="pauseMenu" class="pause-menu hidden">
+            <div class="pause-content">
+                <h2>Pause</h2>
+                <button id="resumeBtn" class="btn btn-primary">Reprendre (P)</button>
+                <button id="exitFromPauseBtn" class="btn btn-secondary">Quitter</button>
+            </div>
+        </div>
     </div>
 
-    <!-- Écran de résultats -->
+    <!-- Écran résultats -->
     <div id="resultsScreen" class="screen hidden">
-        <div class="results-container">
-            <h2>Résultats</h2>
-            <div class="score-display">
-                <div class="score-main">
-                    <span class="score-label">Score Final</span>
-                    <span id="finalScore" class="score-value">0</span>
-                </div>
+        <h2>Session terminée</h2>
+        <div class="results-grid">
+            <div class="result-card">
+                <span class="result-label">Précision</span>
+                <span id="finalAccuracy" class="result-value">0%</span>
             </div>
-            
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <span class="stat-label">Réussite</span>
-                    <span id="successRate" class="stat-value">0%</span>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-label">Temps Réaction Moyen</span>
-                    <span id="avgReaction" class="stat-value">0ms</span>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-label">Précision Moyenne</span>
-                    <span id="avgPrecision" class="stat-value">0%</span>
-                </div>
-                <div class="stat-card">
-                    <span class="stat-label">Meilleur Score</span>
-                    <span id="bestScore" class="stat-value">0</span>
-                </div>
+            <div class="result-card">
+                <span class="result-label">Headshots</span>
+                <span id="finalHeadshots" class="result-value">0</span>
             </div>
-
-            <div class="results-actions">
-                <button id="restartBtn" class="action-btn btn-primary">Rejouer le même niveau</button>
-                <button id="homeBtn" class="action-btn btn-secondary">Retour à l'accueil</button>
+            <div class="result-card">
+                <span class="result-label">Bodyshots</span>
+                <span id="finalBodyshots" class="result-value">0</span>
+            </div>
+            <div class="result-card">
+                <span class="result-label">Ratés</span>
+                <span id="finalMisses" class="result-value">0</span>
             </div>
         </div>
+        <button id="restartBtn" class="btn btn-primary">Recommencer</button>
+        <button id="homeBtn" class="btn btn-secondary">Accueil</button>
     </div>
 
     <!-- Scripts -->
-    <script src="js/targetMovement.js"></script>
-    <script src="js/scoring.js"></script>
-    <script src="js/inputHandler.js"></script>
-    <script src="js/uiRenderer.js"></script>
-    <script src="js/gameLoop.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/sceneSetup.js"></script>
+    <script src="js/playerController.js"></script>
+    <script src="js/weapon.js"></script>
+    <script src="js/targetAI.js"></script>
+    <script src="js/collision.js"></script>
+    <script src="js/uiOverlay.js"></script>
+    <script src="js/stats.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>
